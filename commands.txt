@@ -1,0 +1,13 @@
+python3 -m venv twitterenv
+source twitterenv/bin/activate
+
+kafka-topics --create \
+  --bootstrap-server kafka1:9092 \
+  --replication-factor 2 \
+  --partitions 3 \
+  --topic tweets_topics
+
+kafka-topics --list --bootstrap-server localhost:9092
+
+kafka-console-consumer --bootstrap-server localhost:9092 --topic twitter_hashtags --from-beginning
+
